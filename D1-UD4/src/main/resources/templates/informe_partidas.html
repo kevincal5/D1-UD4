@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Informe de Partidas</title>
+    <style>
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 8px; }
+        .filtro { margin-bottom: 20px; background-color: #f0f0f0; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Clasificación Global</h1>
+
+    <div class="filtro">
+        <form action="/quiz/informe" method="get">
+            <label>Mostrar solo puntuaciones mayores o iguales a:</label>
+            <input type="number" name="minPuntos" placeholder="0">
+            <button type="submit">Filtrar</button>
+            <a href="/quiz/informe"><button type="button">Ver todos</button></a>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Jugador</th> <th>Puntuación</th>
+                <th>Categoría</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="partida : ${partidas}">
+                <td th:text="${partida.id}">1</td>
+                <td th:text="${partida.jugador.nombre}">Nombre</td>
+                <td th:text="${partida.puntuacion}">10</td>
+                <td th:text="${partida.categoria}">EXPERTO</td>
+                <td th:text="${#temporals.format(partida.fecha, 'dd-MM-yyyy HH:mm')}">Fecha</td>
+                <td>
+                    <a th:href="@{/quiz/borrar/{id}(id=${partida.id})}" 
+                       onclick="return confirm('¿Seguro que quieres borrar esta partida?');">
+                       Borrar
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/quiz/inicio">Volver al Inicio</a>
+</body>
+</html>

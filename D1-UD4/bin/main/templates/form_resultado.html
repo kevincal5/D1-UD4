@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados</title>
+</head>
+<body>
+    <h1>¡Juego Terminado!</h1>
+    
+    <ul>
+        <li>Jugador: <strong th:text="${nombre}"></strong></li>
+        <li>Puntuación Final: <strong th:text="${puntuacionFinal}"></strong></li>
+        <li>Categoría obtenida: <strong th:text="${categoria}"></strong></li>
+    </ul>
+
+    <p>Tus datos han sido guardados en la base de datos.</p>
+
+    <a href="/quiz/inicio">Jugar otra vez</a> | 
+    <a href="/quiz/informe">Ver Informe de Partidas</a>
+</body>
+</html>

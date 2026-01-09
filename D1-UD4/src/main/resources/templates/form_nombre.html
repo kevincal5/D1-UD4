@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio del Quiz</title>
+</head>
+<body>
+    <h1>Bienvenido al Quiz de Películas</h1>
+    <form action="/quiz/pregunta1" method="post">
+        <label>Introduce tu nombre:</label>
+        <input type="text" name="nombre" required placeholder="Ej: Manolito Pies de Plata"/>
+        <button type="submit">Comenzar</button>
+    </form>
+    
+    <br>
+    <a href="/quiz/informe">Ver Clasificación Global</a>
+</body>
+</html>

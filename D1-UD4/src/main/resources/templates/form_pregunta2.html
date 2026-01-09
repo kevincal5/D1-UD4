@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pregunta 2</title>
+</head>
+<body>
+    <h2>Pregunta 2</h2>
+    <p>Puntuación actual: <span th:text="${puntuacionActual}">0</span></p>
+
+    <p>¿Cuál de estas películas no está dirigida por Stanley Kubrik?</p>
+
+    <form action="/quiz/resultado" method="post">
+        <input type="hidden" name="nombre" th:value="${nombre}"/>
+        <input type="hidden" name="puntuacionActual" th:value="${puntuacionActual}"/>
+
+        <label><input type="radio" name="respuesta2" value="2001" required> 2001: Una odisea en el espacio</label><br>
+        <label><input type="radio" name="respuesta2" value="Apocalypse"> Apocalypse Now</label><br>
+        <label><input type="radio" name="respuesta2" value="Senderos"> Senderos de gloria</label><br>
+        
+        <br>
+        <button type="submit">Finalizar y Guardar</button>
+    </form>
+</body>
+</html>

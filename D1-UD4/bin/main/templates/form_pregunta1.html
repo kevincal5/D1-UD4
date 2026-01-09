@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pregunta 1</title>
+</head>
+<body>
+    <h2>Pregunta 1</h2>
+    <p>Hola <span th:text="${nombre}">Usuario</span>, ¿Qué película de 1994 está protagonizada por John Travolta y Samuel L. Jackson?</p>
+
+    <form action="/quiz/pregunta2" method="post">
+        <input type="hidden" name="nombre" th:value="${nombre}"/>
+        <input type="hidden" name="puntuacionActual" th:value="${puntuacionActual}"/>
+
+		<label><input type="radio" name="respuesta1" value="PulpFiction" required> Pulp Fiction</label><br>
+		<label><input type="radio" name="respuesta1" value="Dogs"> Reservoir Dogs</label><br>
+		<label><input type="radio" name="respuesta1" value="Forrest"> Forrest Gump</label><br>
+        
+        <br>
+        <button type="submit">Siguiente</button>
+    </form>
+</body>
+</html>
